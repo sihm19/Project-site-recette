@@ -20,7 +20,7 @@ class RecetteController extends AbstractController
     #[Route('/recette/{slug}-{id}', name:'recette.show', requirements: ['slug' => '[a-z0-9\-]+', 'id' => '\d+'])]
     public function show(Request $request, string $slug, int $id): Response
     {
-        return $this->json(recette/show.html.twig, [
+        return $this->render('recette/show.html.twig', [
             'slug' => $slug,
             'id' => $id
         ]);
